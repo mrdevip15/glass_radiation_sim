@@ -1,0 +1,34 @@
+# Macro file for glass radiation simulation
+#
+# Can be run in batch, without graphic
+# or interactively: Idle> /control/execute run.mac
+#
+
+# Initialize
+/run/initialize
+
+# Set up the General Particle Source for radiation simulation
+# We'll configure it for gamma rays with energy range 0.015 to 15 MeV
+
+# Set particle type to gamma
+/gps/particle gamma
+
+# Set position distribution
+/gps/pos/type Plane
+/gps/pos/shape Circle
+/gps/pos/centre 0. 0. -15. cm
+/gps/pos/radius 5. cm
+
+# Set angular distribution
+/gps/ang/type iso
+/gps/ang/mintheta 0. deg
+/gps/ang/maxtheta 45. deg
+
+# Set energy distribution
+/gps/ene/type Pow
+/gps/ene/min 0.015 MeV
+/gps/ene/max 15.0 MeV
+/gps/ene/alpha -1.
+
+# Set number of events
+/run/beamOn 1000

@@ -1,0 +1,7 @@
+# Simple test macro for glass radiation simulation
+
+# Initialize
+/run/initialize
+
+# Run 5 events
+/run/beamOn 5

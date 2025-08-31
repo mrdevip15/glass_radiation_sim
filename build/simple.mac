@@ -1,0 +1,20 @@
+# Very simple test macro
+
+# Initialize
+/run/initialize
+
+# Set verbosity for debugging
+/run/verbose 2
+/event/verbose 1
+/tracking/verbose 1
+
+# Configure GPS for simple gamma
+/gps/particle gamma
+/gps/pos/type Point
+/gps/pos/centre 0. 0. -10. cm
+/gps/ene/type Mono
+/gps/ene/mono 1 MeV
+/gps/direction 0 0 1
+
+# Run 1 event
+/run/beamOn 1
